@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://www.robabby.com";
+export const CONTACT_FORM_EMAIL = "contact@robabby.com";
 export const PAGE_INFO = {
   home: {
     path: "/",
