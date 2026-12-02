@@ -1,6 +1,6 @@
 import { ExternalLinkIcon } from "@radix-ui/react-icons";
 import SiteHeader from "../components/SiteHeader";
-import { pageMetadata } from "../lib/site";
+import { CONTACT_FORM_EMAIL, pageMetadata } from "../lib/site";
 import ContactForm from "./ContactForm";
 import RegionMap from "./RegionMap";
 import styles from "./contact.module.css";
@@ -19,7 +19,7 @@ export default function ContactPage() {
         <ContactForm />
         <div className={styles.alternatives}>
           <h2>Prefer to write directly?</h2>
-          <a className={styles.email} href="mailto:robabby23@gmail.com">robabby23@gmail.com</a>
+          <a className={styles.email} href={`mailto:${CONTACT_FORM_EMAIL}`}>{CONTACT_FORM_EMAIL}</a>
           <div className={styles.socials}>
             <a href="https://linkedin.com/in/robabby" target="_blank" rel="noopener noreferrer">LinkedIn <ExternalLinkIcon aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
             <a href="https://bsky.app/profile/robabby.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky <ExternalLinkIcon aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>

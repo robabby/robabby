@@ -1,5 +1,5 @@
 import { handleContact } from "@/app/lib/contact";
-import { SITE_URL } from "@/app/lib/site";
+import { CONTACT_FORM_EMAIL, SITE_URL } from "@/app/lib/site";
 
 export const runtime = "nodejs";
 
@@ -13,7 +13,7 @@ export async function POST(request: Request) {
     apiKey: process.env.BREVO_API_KEY,
     sender: process.env.CONTACT_FROM_EMAIL,
     listId: Number(process.env.BREVO_CONTACT_LIST_ID),
-    recipient: "robabby23@gmail.com",
+    recipient: CONTACT_FORM_EMAIL,
     allowedOrigins,
   });
 }

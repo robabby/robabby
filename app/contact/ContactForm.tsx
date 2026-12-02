@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { CONTACT_FORM_EMAIL } from "../lib/site";
 import styles from "./contact.module.css";
 
 export default function ContactForm() {
@@ -46,7 +47,7 @@ export default function ContactForm() {
 
   return (
     <form action="/api/contact" method="post" onSubmit={submit} className={styles.form} aria-label="Send Rob a message">
-      <noscript><p className={styles.notice}>This form needs JavaScript to send. You can always <a href="mailto:robabby23@gmail.com">email me directly</a>.</p></noscript>
+      <noscript><p className={styles.notice}>This form needs JavaScript to send. You can always <a href={`mailto:${CONTACT_FORM_EMAIL}`}>email me directly</a>.</p></noscript>
       <div className={styles.paired}>
         <div className={styles.field}><label htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" readOnly={pending} required maxLength={120} /></div>
         <div className={styles.field}><label htmlFor="contact-email">Email</label><input id="contact-email" name="email" type="email" autoComplete="email" readOnly={pending} required maxLength={254} /></div>
@@ -60,7 +61,7 @@ export default function ContactForm() {
       <button className={`button ${styles.send}`} type="submit" disabled={pending}>{pending ? "Sending…" : "Send message"}</button>
       <p className={styles.reply}>I’ll reply by email.</p>
       <div role="status" aria-live="polite" aria-atomic="true" className={styles.status}>
-        {result && <p>{result.message}{!result.ok && <> <a href="mailto:robabby23@gmail.com">Email Rob</a>.</>}</p>}
+        {result && <p>{result.message}{!result.ok && <> <a href={`mailto:${CONTACT_FORM_EMAIL}`}>Email Rob</a>.</>}</p>}
       </div>
     </form>
   );
